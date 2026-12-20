@@ -1,0 +1,8 @@
+{
+  "scope": "Gossip 集群成员视图合并器，按 (incarnation, heartbeat) 字典序保留最新节点状态，重放旧消息不倒退视图。",
+  "domain": "3 节点本地/远程化身号与心跳值组合共 32 组 Gossip 视图合并。",
+  "mutant": [
+    "        if core::is_newer(r_inc[i], r_hb[i], l_inc[i], l_hb[i]) {",
+    "        if r_hb[i] > l_hb[i] {"
+  ]
+}
