@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `25877bf08ba025ca9f777c6094530b14806028df`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `59234479e8134deb00a4733447b8e5ce1440feee`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Gossip 集群成员视图合并器，按 (incarnation, heartbeat) 字典序保留最新节点状态，重放旧消息不倒退视图。
 - [独立判据及枚举](model.k) 生成 20 个观察值，期望为真的有 18 个，为假的有 2 个。
 - 输入边界为3 节点本地/远程化身号与心跳值组合共 32 组 Gossip 视图合并。
-- 契约文件 SHA-256 为 `654933fd16e35d0df4a794c1423e2b801ee354686a43843df05b26cc805fa990`。
+- 契约文件 SHA-256 为 `f92f81f4fffad6c404d5d797b53e4a125a43d70f6df7cac78e75b041ded1f269`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if core::is_newer(r_inc[i], r_hb[i], l_inc[i], l_hb[i]) {` 改为 `        if r_hb[i] > l_hb[i] {` 后，第 6 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if distributed_gossip_core::is_newer(r_inc[i], r_hb[i], l_inc[i], l_hb[i]) {` 改为 `        if r_hb[i] > l_hb[i] {` 后，第 6 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
