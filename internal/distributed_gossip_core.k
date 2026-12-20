@@ -1,4 +1,4 @@
-namespace core;
+namespace distributed_gossip_core;
 
 import std;
 

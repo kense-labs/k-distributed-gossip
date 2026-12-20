@@ -1,7 +1,7 @@
 namespace distributed_gossip;
 
 import std;
-import .internal.core;
+import .internal.distributed_gossip_core;
 
 struct GossipReport {
     ok:            bool = false,
@@ -27,7 +27,7 @@ fn merge_view(l_inc: i64[:], l_hb: i64[:], r_inc: const i64[:], r_hb: const i64[
     var upd:  i64 = 0;
     var hsum: i64 = 0;
     for i in 0..n {
-        if core::is_newer(r_inc[i], r_hb[i], l_inc[i], l_hb[i]) {
+        if distributed_gossip_core::is_newer(r_inc[i], r_hb[i], l_inc[i], l_hb[i]) {
             l_inc[i] = r_inc[i];
             l_hb[i] = r_hb[i];
             upd += 1;
