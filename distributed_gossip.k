@@ -10,12 +10,12 @@ struct GossipReport {
     hb_sum:        i64  = 0,
 }
 
-fn gossip_diagnostic(rc: i64) -> const u8[:] {
+inline fn gossip_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "negative incarnation or heartbeat rejected";
 }
 
-fn merge_view(l_inc: i64[:], l_hb: i64[:], r_inc: const i64[:], r_hb: const i64[:], n: i64) -> GossipReport {
+inline fn merge_view(l_inc: i64[:], l_hb: i64[:], r_inc: const i64[:], r_hb: const i64[:], n: i64) -> GossipReport {
     if n <= 0 || n > 8 || n > l_inc.len || n > l_hb.len || n > r_inc.len || n > r_hb.len {
         return GossipReport { ok: false, rc: 1, updated_peers: 0, hb_sum: 0 };
     }
